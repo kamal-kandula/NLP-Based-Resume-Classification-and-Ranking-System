@@ -45,7 +45,7 @@ This repository is not yet reproducible from a clean clone:
 
 - The expected training CSV is not included.
 - The model artifacts required by the Streamlit app are generated locally and are not included.
-- The Streamlit entry point and ranking class need integration cleanup before the end-to-end UI can be considered runnable.
+- The app still requires the locally generated classifier/vectorizer artifacts and the dataset used to train them.
 - There is no automated test suite or CI workflow yet.
 - The ranking score is a prototype heuristic, not a validated hiring recommendation.
 
