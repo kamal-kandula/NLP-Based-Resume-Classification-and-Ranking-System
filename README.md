@@ -1,128 +1,56 @@
-# NLP-Based Resume Classification and Ranking System
+# Resume Classification and Ranking — NLP Prototype
 
-## Project Overview
+This repository is an early Python prototype exploring resume text preprocessing, job-category classification, and relevance ranking against a job description.
 
-The **NLP-Based Resume Classification and Ranking System** is a cutting-edge solution aimed at automating the recruitment process. This system leverages advanced Natural Language Processing (NLP) techniques and robust machine learning algorithms to parse, classify, and rank resumes. By streamlining these tasks, the system ensures recruiters can efficiently identify the most suitable candidates for specific job roles.
+The current implementation is a set of scripts and notebooks rather than a fully packaged application. The README intentionally describes what is present in the repository, not a larger system that has not been implemented.
 
----
+## Current implementation
 
-## Objectives
+- `preprocessing.py` removes HTML-like tags, punctuation and digits, tokenizes text, removes English stop words, and applies WordNet lemmatization.
+- `classification.py` reads a resume dataset, creates TF-IDF features, trains Logistic Regression, Random Forest, linear SVM and XGBoost classifiers, prints classification reports, and saves model artifacts.
+- `ranking.py` contains TF-IDF and Sentence-Transformer similarity methods and a hybrid score.
+- `app.py` is an early Streamlit interface for uploading text resumes and viewing category/ranking output.
+- `EDA.ipynb` and `Model_Training.ipynb` contain exploratory and model-training work.
 
-- **Automate Resume Parsing:** Extract relevant information from resumes in PDF, DOCX, and plain text formats.
-- **Classify Resumes:** Categorize resumes into one of 20 predefined job roles using advanced machine learning models.
-- **Rank Resumes:** Rank resumes within each category based on their relevance and suitability for the job description.
+## Dependencies
 
----
+Install the packages listed in `requirements.txt`:
 
-## Features
+```bash
+python -m pip install -r requirements.txt
+```
 
-- **Multi-Format Parsing:** Supports resume parsing for PDF, DOCX, and plain text files.
-- **Advanced Text Preprocessing:** Tokenization, stopword removal, lemmatization, and TF-IDF vectorization.
-- **Machine Learning Classification:** Includes models such as Logistic Regression, Random Forest, SVM, and XGBoost.
-- **Ranking Mechanism:** Employs TF-IDF, cosine similarity, and optionally Sentence-BERT for ranking resumes.
-- **Scalable and Modular Design:** Handles large datasets and is designed for extensibility.
+The preprocessing code uses NLTK data. Download the resources before training:
 
----
+```python
+import nltk
+nltk.download("punkt")
+nltk.download("stopwords")
+nltk.download("wordnet")
+nltk.download("omw-1.4")
+```
 
-## Technologies Used
+## Data and model artifacts
 
-- **Programming Language:** Python 3.7+
-- **Libraries & Frameworks:** 
-	- Scikit-learn: Machine learning algorithms.
-	- NLTK: NLP preprocessing.
-	- PDFMiner: Parsing PDF resumes.
-	- python-docx: Parsing DOCX resumes.
-	- Joblib: Model persistence.
-	- Sentence-Transformers: Semantic similarity for ranking.
-- **Tools:**
-	- Git & GitHub: Version control.
-	- Jupyter Notebook: For data analysis and visualization.
+The training script expects a CSV at `data/Resume_Data.csv` with at least these columns:
 
----
+- `Resume_Text`: resume text used for feature extraction
+- `Category`: target job-role label
 
-## Dataset Description
+The training script writes its fitted vectorizer and classifiers under `models/`. Those generated artifacts and the source dataset are not currently included in this repository. Use data you have permission to process; avoid committing real resumes or other personal information.
 
-The dataset comprises **5,000 resumes** collected from diverse sources, each corresponding to one of **20 distinct job descriptions**. Resumes are provided in formats such as PDF and DOCX, containing sections like personal information, education, work experience, skills, and certifications.
+## Current limitations
 
-### Data Collection
+This repository is not yet reproducible from a clean clone:
 
-- **Sources:** Public repositories, job boards, and synthetic data generation.
-- **Formats:** PDF, DOCX, and plain text files.
-- **Job Descriptions:** Text files representing job requirements.
-- **Categories:** 20 job roles ensuring diversity and relevance to real-world applications.
+- The expected training CSV is not included.
+- The model artifacts required by the Streamlit app are generated locally and are not included.
+- The Streamlit entry point and ranking class need integration cleanup before the end-to-end UI can be considered runnable.
+- There is no automated test suite or CI workflow yet.
+- The ranking score is a prototype heuristic, not a validated hiring recommendation.
 
----
+I am keeping this project as an NLP/ML prototype until the missing data contract, artifact generation, application integration, and tests are addressed. It should not be interpreted as a production hiring system.
 
-## System Architecture
+## License
 
-The system is divided into two main components:
-
-1. **Classification Module:** Utilizes machine learning algorithms to categorize resumes into predefined job roles.
-2. **Ranking Module:** Employs text similarity techniques to rank resumes within each category based on their relevance to the job description.
-
----
-
-## Installation
-
-### Prerequisites
-
-- **Python 3.7+** installed on your machine.
-- **Git** installed for version control.
-- **pip** package manager.
-
-### Steps:
-1. **Clone the repository:**
-- git clone https://github.com/kamal-kandula/NLP-Based-Resume-Classification-and-Ranking-System.git
-- cd NLP-Based-Resume-Classification-and-Ranking-System
-
-2. **Install dependencies:**
-pip install -r requirements.txt
-
-## Usage
-
-### 1. Data Preparation
-- **Resumes:** Place all resume files in the data/resumes/ directory.
-- **Job Descriptions:** Place all job description files in the data/job_descriptions/ directory.
-
-### 2. Preprocess Data
-Execute the preprocessing script to clean the data and extract features.
-python src/preprocessing.py
-
-**This script:**
-- Parses resumes and job descriptions.
-- Cleans and normalizes text data.
-- Extracts TF-IDF features.
-
-### 3. Train Classification Models
-Train the classification models and evaluate their performance.
-python src/classification.py
-
-**This script:**
-- Trains Logistic Regression, Random Forest, SVM, and XGBoost classifiers.
-- Evaluates models using accuracy, precision, recall, and F1-score.
-- Saves the best-performing model.
-
-### 4. Rank Resumes
-Rank resumes based on their relevance to job descriptions:
-python src/ranking.py
-
-**This script will:**
-- Computes cosine similarity between resumes and job descriptions.
-- Optionally uses Sentence-BERT for semantic ranking.
-- Outputs results to results/ranking_scores.csv.
-
-### 5. View Results
-- **Classification Reports:** Stored in the results/ directory.
-- **Ranking Scores:** Available in results/ranking_scores.csv.
-
-- **README.md:** Project documentation; **requirements.txt:** List of Python dependencies.
-
----
-
-## Future Work
-- **Deep Learning Models:** Incorporate BERT and Sentence-BERT for advanced text classification and ranking.
-- **Real-Time Interface:** Develop a web-based application for resume parsing and ranking.
-- **Feedback Mechanisms:** Implement recruiter feedback loops to refine classification and ranking.
-- **Advanced NLP Techniques:** Use Named Entity Recognition (NER) and Part-of-Speech (POS) tagging to enrich feature sets.
-- **Scalability:** Optimize for large datasets and integrate with cloud-based storage and computation.
-
+See the repository license, if applicable.
